@@ -22,16 +22,16 @@ graph LR
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `securitylake:ListDataLakes` | Check data lake enablement per region |
-| `securitylake:GetDataLakeSources` | Get configured AWS sources |
-| `securitylake:ListLogSources` | List log sources with detail |
-| `securitylake:ListSubscribers` | List subscribers |
-| `securitylake:GetSubscriber` | Get subscriber details |
-| `securitylake:GetDataLakeOrganizationConfiguration` | Get org auto-enable settings |
-| `securitylake:ListDataLakeExceptions` | List account/region exceptions |
-| `cloudwatch:GetMetricStatistics` | Get per-source ingestion volume metrics (optional, on request) |
+| API                                                 | Purpose                                                        |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| `securitylake:ListDataLakes`                        | Check data lake enablement per region                          |
+| `securitylake:GetDataLakeSources`                   | Get configured AWS sources                                     |
+| `securitylake:ListLogSources`                       | List log sources with detail                                   |
+| `securitylake:ListSubscribers`                      | List subscribers                                               |
+| `securitylake:GetSubscriber`                        | Get subscriber details                                         |
+| `securitylake:GetDataLakeOrganizationConfiguration` | Get org auto-enable settings                                   |
+| `securitylake:ListDataLakeExceptions`               | List account/region exceptions                                 |
+| `cloudwatch:GetMetricStatistics`                    | Get per-source ingestion volume metrics (optional, on request) |
 
 ## Severity Scoring
 

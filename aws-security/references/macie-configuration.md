@@ -8,11 +8,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| Single account, no org context | A: Review Single Account |
+| User intent                       | Workflow                        |
+| --------------------------------- | ------------------------------- |
+| Single account, no org context    | A: Review Single Account        |
 | Org admin, multi-account coverage | B: Review Organization Coverage |
-| "Is Macie set up correctly?" | A then B if org |
+| "Is Macie set up correctly?"      | A then B if org                 |
 
 ## Workflow A: Review Single Account
 
@@ -83,16 +83,16 @@ Works from both standalone accounts and delegated administrator accounts.
 
    **Security check:** Verify CloudTrail is enabled and logging Macie API calls (`macie2:*` events) for audit purposes.
 
-   | Check | Status |
-   |---|---|
-   | Macie Enabled | Enabled / Not Enabled |
-   | Automated Discovery | Configured / Not Configured |
-   | Classification Jobs | Active / Paused / Not Configured |
-   | Findings Publication (classification) | Enabled / Not Enabled |
-   | Findings Publication (policy) | Enabled / Not Enabled |
-   | Export Destination Encryption | SSE-KMS / Not Configured |
-   | Allow Lists | Count |
-   | Reveal Configuration | ENABLED / DISABLED |
+   | Check                                 | Status                           |
+   | ------------------------------------- | -------------------------------- |
+   | Macie Enabled                         | Enabled / Not Enabled            |
+   | Automated Discovery                   | Configured / Not Configured      |
+   | Classification Jobs                   | Active / Paused / Not Configured |
+   | Findings Publication (classification) | Enabled / Not Enabled            |
+   | Findings Publication (policy)         | Enabled / Not Enabled            |
+   | Export Destination Encryption         | SSE-KMS / Not Configured         |
+   | Allow Lists                           | Count                            |
+   | Reveal Configuration                  | ENABLED / DISABLED               |
 
 ## Workflow B: Review Organization Coverage
 
@@ -128,15 +128,15 @@ Works from both standalone accounts and delegated administrator accounts.
 
 6. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Delegated Admin Configured | Enabled / Not Enabled |
-   | Auto-Enable New Accounts | Enabled / Not Enabled |
-   | Auto-Enable Automated Discovery | Enabled / Not Enabled |
-   | Member Coverage | Members enrolled: N (full member details available on request) |
-   | Automated Discovery (admin) | Configured / Not Configured |
-   | Findings Publication (classification) | Enabled / Not Enabled |
-   | Findings Publication (policy) | Enabled / Not Enabled |
+   | Check                                 | Status                                                         |
+   | ------------------------------------- | -------------------------------------------------------------- |
+   | Delegated Admin Configured            | Enabled / Not Enabled                                          |
+   | Auto-Enable New Accounts              | Enabled / Not Enabled                                          |
+   | Auto-Enable Automated Discovery       | Enabled / Not Enabled                                          |
+   | Member Coverage                       | Members enrolled: N (full member details available on request) |
+   | Automated Discovery (admin)           | Configured / Not Configured                                    |
+   | Findings Publication (classification) | Enabled / Not Enabled                                          |
+   | Findings Publication (policy)         | Enabled / Not Enabled                                          |
 
 ## Constraints
 
@@ -147,11 +147,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| AccessDeniedException on get-macie-session | Macie not enabled — report as NOT_CONFIGURED |
-| AccessDeniedException on list-members | Not a Macie admin — switch to Workflow A |
-| ValidationException on describe-organization-configuration | Not an org admin |
+| Symptom                                                    | Resolution                                   |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| AccessDeniedException on get-macie-session                 | Macie not enabled — report as NOT_CONFIGURED |
+| AccessDeniedException on list-members                      | Not a Macie admin — switch to Workflow A     |
+| ValidationException on describe-organization-configuration | Not an org admin                             |
 
 ## Output Sensitivity
 

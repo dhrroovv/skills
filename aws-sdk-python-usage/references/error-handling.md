@@ -17,10 +17,10 @@ except ClientError as e:
     error = e.response["Error"]
     metadata = e.response["ResponseMetadata"]
 
-    error["Code"]               # "InvalidInstanceID.NotFound"
-    error["Message"]            # "The instance ID 'i-nonexistent' does not exist"
+    error["Code"]  # "InvalidInstanceID.NotFound"
+    error["Message"]  # "The instance ID 'i-nonexistent' does not exist"
     metadata["HTTPStatusCode"]  # 400
-    metadata["RequestId"]       # AWS request ID for support cases
+    metadata["RequestId"]  # AWS request ID for support cases
 ```
 
 ## Service-Specific Exceptions
@@ -45,15 +45,15 @@ print([e for e in dir(s3.exceptions) if not e.startswith("_")])
 
 ```python
 from botocore.exceptions import (
-    ClientError,              # AWS API returned an error response
-    NoCredentialsError,       # no credentials found in the chain
+    ClientError,  # AWS API returned an error response
+    NoCredentialsError,  # no credentials found in the chain
     PartialCredentialsError,  # incomplete credentials (e.g. key without secret)
-    NoRegionError,            # no region configured
-    ParamValidationError,     # invalid parameters before request is sent
+    NoRegionError,  # no region configured
+    ParamValidationError,  # invalid parameters before request is sent
     EndpointConnectionError,  # could not connect to the endpoint
-    ConnectTimeoutError,      # connection timed out
-    ReadTimeoutError,         # read timed out waiting for response
-    WaiterError,              # waiter reached max attempts without success
+    ConnectTimeoutError,  # connection timed out
+    ReadTimeoutError,  # read timed out waiting for response
+    WaiterError,  # waiter reached max attempts without success
 )
 ```
 
@@ -67,6 +67,7 @@ from botocore.exceptions import (
 def get_item(table, key: dict) -> dict | None:
     response = table.get_item(Key=key)
     return response.get("Item")  # None if missing, no exception needed
+
 
 def head_object(client, bucket: str, key: str) -> dict | None:
     try:
@@ -106,6 +107,7 @@ Business logic functions should let exceptions propagate. The `main()` function 
 ```python
 from botocore.exceptions import ClientError
 
+
 def main() -> int:
     try:
         do_the_work()
@@ -113,6 +115,7 @@ def main() -> int:
     except ClientError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -125,15 +128,16 @@ if __name__ == "__main__":
 try:
     client.describe_table(TableName=name)
 except client.exceptions.ResourceNotFoundException:
-    print("Table not found")     # swallowed -- caller has no idea it failed
+    print("Table not found")  # swallowed -- caller has no idea it failed
 except NoCredentialsError:
-    print("No credentials")      # swallowed
+    print("No credentials")  # swallowed
 except EndpointConnectionError:
-    print("Can't connect")       # swallowed
+    print("Can't connect")  # swallowed
+
 
 # Wrong: sys.exit() from a business logic function
 def process_queue(queue_url):
     if not queue_url:
         print("No queue URL provided")
-        sys.exit(1)              # untestable, unusable as library code
+        sys.exit(1)  # untestable, unusable as library code
 ```

@@ -45,41 +45,41 @@ Security Hub CSPM APIs share the `aws securityhub` CLI namespace with Security H
 
 ### CSPM APIs (V1 — ASFF)
 
-| API | Purpose |
-|-----|---------|
-| `securityhub:DescribeHub` | Check if Security Hub CSPM is enabled and get hub details |
-| `securityhub:GetEnabledStandards` | List enabled compliance standards |
-| `securityhub:DescribeStandards` | List all available standard definitions |
-| `securityhub:DescribeStandardsControls` | List controls for a standard |
-| `securityhub:ListSecurityControlDefinitions` | Get security control definitions |
-| `securityhub:BatchGetSecurityControls` | Batch check specific controls |
-| `securityhub:DescribeActionTargets` | List custom actions |
-| `securityhub:ListAutomationRules` | List V1 automation rules |
-| `securityhub:BatchGetAutomationRules` | Get automation rule details |
-| `securityhub:GetFindings` | Get ASFF findings with filters |
-| `securityhub:ListMembers` | List member accounts (org + invitation) |
-| `securityhub:ListInvitations` | List pending invitations |
+| API                                          | Purpose                                                   |
+| -------------------------------------------- | --------------------------------------------------------- |
+| `securityhub:DescribeHub`                    | Check if Security Hub CSPM is enabled and get hub details |
+| `securityhub:GetEnabledStandards`            | List enabled compliance standards                         |
+| `securityhub:DescribeStandards`              | List all available standard definitions                   |
+| `securityhub:DescribeStandardsControls`      | List controls for a standard                              |
+| `securityhub:ListSecurityControlDefinitions` | Get security control definitions                          |
+| `securityhub:BatchGetSecurityControls`       | Batch check specific controls                             |
+| `securityhub:DescribeActionTargets`          | List custom actions                                       |
+| `securityhub:ListAutomationRules`            | List V1 automation rules                                  |
+| `securityhub:BatchGetAutomationRules`        | Get automation rule details                               |
+| `securityhub:GetFindings`                    | Get ASFF findings with filters                            |
+| `securityhub:ListMembers`                    | List member accounts (org + invitation)                   |
+| `securityhub:ListInvitations`                | List pending invitations                                  |
 
 ### Shared APIs (used by both V1 and V2)
 
-| API | Purpose |
-|-----|---------|
-| `securityhub:DescribeOrganizationConfiguration` | Get org enrollment settings |
-| `securityhub:ListConfigurationPolicies` | List configuration policies |
-| `securityhub:GetConfigurationPolicy` | Get specific policy details |
+| API                                               | Purpose                          |
+| ------------------------------------------------- | -------------------------------- |
+| `securityhub:DescribeOrganizationConfiguration`   | Get org enrollment settings      |
+| `securityhub:ListConfigurationPolicies`           | List configuration policies      |
+| `securityhub:GetConfigurationPolicy`              | Get specific policy details      |
 | `securityhub:ListConfigurationPolicyAssociations` | Check policy target associations |
 
 ## Severity Scoring
 
 CSPM compliance findings use the same normalized severity as Security Hub:
 
-| Label | Meaning for Compliance |
-|-------|----------------------|
-| INFORMATIONAL | Control passed or not applicable |
-| LOW | Non-critical control failed |
-| MEDIUM | Moderate-risk control failed |
-| HIGH | High-risk control failed |
-| CRITICAL | Critical control failed (e.g., root account without MFA) |
+| Label         | Meaning for Compliance                                   |
+| ------------- | -------------------------------------------------------- |
+| INFORMATIONAL | Control passed or not applicable                         |
+| LOW           | Non-critical control failed                              |
+| MEDIUM        | Moderate-risk control failed                             |
+| HIGH          | High-risk control failed                                 |
+| CRITICAL      | Critical control failed (e.g., root account without MFA) |
 
 **Key notes:**
 

@@ -22,35 +22,35 @@ graph LR
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `guardduty:ListDetectors` | Discover detector IDs in the account |
-| `guardduty:GetDetector` | Get detector configuration and feature status |
-| `guardduty:ListMalwareProtectionPlans` | Check Malware Protection for S3 plans |
-| `guardduty:ListPublishingDestinations` | List configured publishing destinations |
-| `guardduty:DescribePublishingDestination` | Get publishing destination details |
-| `guardduty:ListIPSets` | List trusted IP sets |
-| `guardduty:ListThreatIntelSets` | List threat intelligence sets |
-| `guardduty:ListFilters` | List suppression filters |
-| `guardduty:ListOrganizationAdminAccounts` | Identify delegated admin accounts |
-| `guardduty:DescribeOrganizationConfiguration` | Get org auto-enable settings |
-| `guardduty:GetCoverageStatistics` | Get coverage summary by status |
-| `guardduty:ListMembers` | List member accounts |
-| `guardduty:GetMemberDetectors` | Get member detector feature status |
-| `guardduty:GetFindingsStatistics` | Get finding counts by severity |
-| `guardduty:ListFindings` | List finding IDs with filters |
-| `guardduty:GetFindings` | Get finding details (batch, max 50) |
+| API                                           | Purpose                                       |
+| --------------------------------------------- | --------------------------------------------- |
+| `guardduty:ListDetectors`                     | Discover detector IDs in the account          |
+| `guardduty:GetDetector`                       | Get detector configuration and feature status |
+| `guardduty:ListMalwareProtectionPlans`        | Check Malware Protection for S3 plans         |
+| `guardduty:ListPublishingDestinations`        | List configured publishing destinations       |
+| `guardduty:DescribePublishingDestination`     | Get publishing destination details            |
+| `guardduty:ListIPSets`                        | List trusted IP sets                          |
+| `guardduty:ListThreatIntelSets`               | List threat intelligence sets                 |
+| `guardduty:ListFilters`                       | List suppression filters                      |
+| `guardduty:ListOrganizationAdminAccounts`     | Identify delegated admin accounts             |
+| `guardduty:DescribeOrganizationConfiguration` | Get org auto-enable settings                  |
+| `guardduty:GetCoverageStatistics`             | Get coverage summary by status                |
+| `guardduty:ListMembers`                       | List member accounts                          |
+| `guardduty:GetMemberDetectors`                | Get member detector feature status            |
+| `guardduty:GetFindingsStatistics`             | Get finding counts by severity                |
+| `guardduty:ListFindings`                      | List finding IDs with filters                 |
+| `guardduty:GetFindings`                       | Get finding details (batch, max 50)           |
 
 ## Severity Scoring
 
 GuardDuty uses a numeric 0–10 scale mapped to severity levels:
 
-| Level | Score Range | Description |
-|-------|------------|-------------|
-| Low | 1.0 – 3.9 | Suspicious activity that did not compromise resources |
-| Medium | 4.0 – 6.9 | Suspicious activity deviating from normal behavior |
-| High | 7.0 – 8.9 | Resource compromised and actively used for unauthorized purposes |
-| Critical | 9.0 – 10.0 | Attack Sequences — correlated multi-step attacks across multiple signals |
+| Level    | Score Range | Description                                                              |
+| -------- | ----------- | ------------------------------------------------------------------------ |
+| Low      | 1.0 – 3.9   | Suspicious activity that did not compromise resources                    |
+| Medium   | 4.0 – 6.9   | Suspicious activity deviating from normal behavior                       |
+| High     | 7.0 – 8.9   | Resource compromised and actively used for unauthorized purposes         |
+| Critical | 9.0 – 10.0  | Attack Sequences — correlated multi-step attacks across multiple signals |
 
 **Key notes:**
 

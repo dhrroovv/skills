@@ -6,10 +6,10 @@ AWS Organizations supports service-specific policy types for centralized configu
 
 ## Available Policy Types
 
-| Policy Type | Service | Documentation |
-|---|---|---|
+| Policy Type          | Service      | Documentation                                                                                     |
+| -------------------- | ------------ | ------------------------------------------------------------------------------------------------- |
 | `SECURITYHUB_POLICY` | Security Hub | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html |
-| `INSPECTOR_POLICY` | Inspector | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html |
+| `INSPECTOR_POLICY`   | Inspector    | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html    |
 
 ## Common Discovery Pattern
 
@@ -32,11 +32,11 @@ These are `organizations` namespace APIs — not service-specific APIs like `sec
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `organizations:ListPolicies` | List policies by type |
-| `organizations:DescribePolicy` | Get policy document and metadata |
-| `organizations:ListTargetsForPolicy` | List OUs/accounts a policy applies to |
+| API                                   | Purpose                                        |
+| ------------------------------------- | ---------------------------------------------- |
+| `organizations:ListPolicies`          | List policies by type                          |
+| `organizations:DescribePolicy`        | Get policy document and metadata               |
+| `organizations:ListTargetsForPolicy`  | List OUs/accounts a policy applies to          |
 | `organizations:ListPoliciesForTarget` | List policies applied to a specific OU/account |
 
 ## Operator Prerequisites

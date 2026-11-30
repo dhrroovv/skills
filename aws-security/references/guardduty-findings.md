@@ -8,11 +8,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| Summarize my GuardDuty findings | A: Account Findings Summary |
-| What threats is GuardDuty detecting | A: Account Findings Summary |
-| Show findings across my org | B: Organization Findings Overview |
+| User intent                           | Workflow                          |
+| ------------------------------------- | --------------------------------- |
+| Summarize my GuardDuty findings       | A: Account Findings Summary       |
+| What threats is GuardDuty detecting   | A: Account Findings Summary       |
+| Show findings across my org           | B: Organization Findings Overview |
 | Which accounts have the most findings | B: Organization Findings Overview |
 
 ## Workflow A: Account Findings Summary
@@ -54,28 +54,28 @@ Works from both standalone accounts and delegated administrator accounts.
 
    **Attack Sequences** (always first):
 
-   | Finding Type | Severity | Affected Resources |
-   |---|---|---|
-   | AttackSequence:... | CRITICAL | ... |
+   | Finding Type       | Severity | Affected Resources |
+   | ------------------ | -------- | ------------------ |
+   | AttackSequence:... | CRITICAL | ...                |
 
    **Severity Breakdown:**
 
    | Severity | Count |
-   |---|---|
-   | Critical | N |
-   | High | N |
-   | Medium | N |
-   | Low | N |
+   | -------- | ----- |
+   | Critical | N     |
+   | High     | N     |
+   | Medium   | N     |
+   | Low      | N     |
 
    | Finding Type Prefix | Count | Highest Severity |
-   |---|---|---|
-   | UnauthorizedAccess: | N | HIGH |
-   | Recon: | N | MEDIUM |
+   | ------------------- | ----- | ---------------- |
+   | UnauthorizedAccess: | N     | HIGH             |
+   | Recon:              | N     | MEDIUM           |
 
    | Resource Type | Count | Top Finding Types |
-   |---|---|---|
-   | Instance | N | ... |
-   | AccessKey | N | ... |
+   | ------------- | ----- | ----------------- |
+   | Instance      | N     | ...               |
+   | AccessKey     | N     | ...               |
 
 ## Workflow B: Organization Findings Overview
 
@@ -101,9 +101,9 @@ Works from both standalone accounts and delegated administrator accounts.
 
 5. Present summary:
 
-   | Account ID | Critical | High | Medium | Low | Total |
-   |---|---|---|---|---|---|
-   | 111111111111 | N | N | N | N | N |
+   | Account ID   | Critical | High | Medium | Low | Total |
+   | ------------ | -------- | ---- | ------ | --- | ----- |
+   | 111111111111 | N        | N    | N      | N   | N     |
 
    MUST identify the top 5 accounts by critical+high findings count.
 
@@ -117,11 +117,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| list-findings returns empty | No active findings or all archived — report zero active findings |
-| get-findings-statistics unavailable | Use list-findings and count client-side |
-| Only sees own account findings | Not a delegated admin — note: showing single-account view only |
+| Symptom                             | Resolution                                                       |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| list-findings returns empty         | No active findings or all archived — report zero active findings |
+| get-findings-statistics unavailable | Use list-findings and count client-side                          |
+| Only sees own account findings      | Not a delegated admin — note: showing single-account view only   |
 
 ## Output Sensitivity
 

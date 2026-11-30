@@ -15,10 +15,10 @@ Goal: a diagram I can read in chat at a glance and open and edit in draw.io.
 
 ## Pick the format
 
-| Situation                                                                                          | Format                                               |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Standard types: flowchart, sequence, ER, class, state, gantt                                       | Mermaid (via `create_diagram` with `mermaid`)        |
-| I need exact layout, grouping or regions (VPC, subnets, clusters, swimlanes), or cloud/network icons | draw.io XML (via `create_diagram` with `xml`)        |
+| Situation                                                                                            | Format                                        |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Standard types: flowchart, sequence, ER, class, state, gantt                                         | Mermaid (via `create_diagram` with `mermaid`) |
+| I need exact layout, grouping or regions (VPC, subnets, clusters, swimlanes), or cloud/network icons | draw.io XML (via `create_diagram` with `xml`) |
 
 - Any diagram that names technologies (see Icons) goes to XML so the icons can be used.
 - If I ask for XML or "no Mermaid", use XML for the rest of the conversation.

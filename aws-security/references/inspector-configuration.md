@@ -8,12 +8,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| Check Inspector config in this account | A: Review Single Account |
-| Audit Inspector scanning enabled | A: Review Single Account |
-| Review organization coverage | B: Review Organization Coverage |
-| Check which members have Inspector | B: Review Organization Coverage |
+| User intent                            | Workflow                        |
+| -------------------------------------- | ------------------------------- |
+| Check Inspector config in this account | A: Review Single Account        |
+| Audit Inspector scanning enabled       | A: Review Single Account        |
+| Review organization coverage           | B: Review Organization Coverage |
+| Check which members have Inspector     | B: Review Organization Coverage |
 
 ## Workflow A: Review Single Account
 
@@ -61,13 +61,13 @@ Works from both standalone accounts and delegated administrator accounts.
 
    **Security check:** Verify CloudTrail is enabled and logging Inspector API calls (`inspector2:*` events) for audit purposes.
 
-   | Check | Status |
-   |---|---|
-   | Each scan type from API response | Enabled / Disabled / Suspended |
-   | EC2 deep inspection configured | Configured / Not Configured |
-   | CIS benchmarks configured | Configured / Not Configured |
-   | Coverage status (inactive resources) | None / Count |
-   | Suppression rules present | Count |
+   | Check                                | Status                         |
+   | ------------------------------------ | ------------------------------ |
+   | Each scan type from API response     | Enabled / Disabled / Suspended |
+   | EC2 deep inspection configured       | Configured / Not Configured    |
+   | CIS benchmarks configured            | Configured / Not Configured    |
+   | Coverage status (inactive resources) | None / Count                   |
+   | Suppression rules present            | Count                          |
 
 ## Workflow B: Review Organization Coverage
 
@@ -104,12 +104,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 5. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Delegated admin configured | Enabled / Not Enabled |
-   | Auto-enable per scan type | Enabled / Not Enabled |
-   | Member accounts | Enrolled (details on request) |
-   | Coverage statistics by resource type | See details |
+   | Check                                | Status                        |
+   | ------------------------------------ | ----------------------------- |
+   | Delegated admin configured           | Enabled / Not Enabled         |
+   | Auto-enable per scan type            | Enabled / Not Enabled         |
+   | Member accounts                      | Enrolled (details on request) |
+   | Coverage statistics by resource type | See details                   |
 
 ## Constraints
 
@@ -120,12 +120,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| batch-get-account-status returns DISABLED | Inspector not enabled — report as not configured |
-| Access denied on list-members | Not a delegated admin — run Workflow A instead |
-| list-coverage returns empty | No supported resources in account |
-| SUSPENDED status | Account suspended from Inspector — report with note |
+| Symptom                                   | Resolution                                          |
+| ----------------------------------------- | --------------------------------------------------- |
+| batch-get-account-status returns DISABLED | Inspector not enabled — report as not configured    |
+| Access denied on list-members             | Not a delegated admin — run Workflow A instead      |
+| list-coverage returns empty               | No supported resources in account                   |
+| SUSPENDED status                          | Account suspended from Inspector — report with note |
 
 ## Output Sensitivity
 

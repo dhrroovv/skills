@@ -8,13 +8,13 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| Check GuardDuty config in this account | A: Review Single Account |
-| Audit GuardDuty features enabled | A: Review Single Account |
-| Review organization coverage | B: Review Organization Coverage |
-| Check member accounts have GuardDuty | B: Review Organization Coverage |
-| Verify GuardDuty publishing destination | A: Review Single Account |
+| User intent                             | Workflow                        |
+| --------------------------------------- | ------------------------------- |
+| Check GuardDuty config in this account  | A: Review Single Account        |
+| Audit GuardDuty features enabled        | A: Review Single Account        |
+| Review organization coverage            | B: Review Organization Coverage |
+| Check member accounts have GuardDuty    | B: Review Organization Coverage |
+| Verify GuardDuty publishing destination | A: Review Single Account        |
 
 ## Workflow A: Review Single Account
 
@@ -75,14 +75,14 @@ Works from both standalone accounts and delegated administrator accounts.
 
    **Security check:** Verify CloudTrail is enabled and logging GuardDuty API calls (`guardduty:*` events) for audit purposes.
 
-   | Check | Status |
-   |---|---|
-   | Detector enabled | Enabled / Not Enabled |
-   | Each feature from API response | Enabled / Disabled |
-   | Runtime Monitoring agent management (per resource type) | Enabled / Disabled |
-   | Malware Protection for S3 plans | Configured / Not Configured |
-   | Publishing destination | Configured / Not Configured |
-   | Trusted IP list | Configured / Not Configured |
+   | Check                                                   | Status                      |
+   | ------------------------------------------------------- | --------------------------- |
+   | Detector enabled                                        | Enabled / Not Enabled       |
+   | Each feature from API response                          | Enabled / Disabled          |
+   | Runtime Monitoring agent management (per resource type) | Enabled / Disabled          |
+   | Malware Protection for S3 plans                         | Configured / Not Configured |
+   | Publishing destination                                  | Configured / Not Configured |
+   | Trusted IP list                                         | Configured / Not Configured |
 
 ## Workflow B: Review Organization Coverage
 
@@ -123,13 +123,13 @@ Works from both standalone accounts and delegated administrator accounts.
 
 6. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Delegated admin designated | Yes / No |
-   | Auto-enable new members | Enabled / Not Enabled |
-   | Auto-enable per feature (each from org config response) | Enabled / Not Enabled |
-   | Member accounts | Enrolled (details on request) |
-   | Coverage statistics | Healthy / Unhealthy / Count |
+   | Check                                                   | Status                        |
+   | ------------------------------------------------------- | ----------------------------- |
+   | Delegated admin designated                              | Yes / No                      |
+   | Auto-enable new members                                 | Enabled / Not Enabled         |
+   | Auto-enable per feature (each from org config response) | Enabled / Not Enabled         |
+   | Member accounts                                         | Enrolled (details on request) |
+   | Coverage statistics                                     | Healthy / Unhealthy / Count   |
 
 ## Constraints
 
@@ -140,11 +140,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| list-detectors returns empty | GuardDuty not enabled — report as not configured |
-| Access denied on describe-organization-configuration | Not a delegated admin — run Workflow A instead |
-| get-member-detectors fails | Account not a member — verify with list-members |
+| Symptom                                                      | Resolution                                                                        |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| list-detectors returns empty                                 | GuardDuty not enabled — report as not configured                                  |
+| Access denied on describe-organization-configuration         | Not a delegated admin — run Workflow A instead                                    |
+| get-member-detectors fails                                   | Account not a member — verify with list-members                                   |
 | list-organization-admin-accounts returns BadRequestException | Requires org management account — use describe-organization-configuration from DA |
 
 ## Output Sensitivity

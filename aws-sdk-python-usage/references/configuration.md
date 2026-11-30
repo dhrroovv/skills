@@ -19,21 +19,21 @@ client = boto3.client("s3", config=base.merge(s3_specific))
 ```python
 config = Config(
     retries={
-        "total_max_attempts": 2,    # total attempts including first try (1 retry attempt here)
-        "mode": "adaptive",         # legacy | standard | adaptive
+        "total_max_attempts": 2,  # total attempts including first try (1 retry attempt here)
+        "mode": "adaptive",  # legacy | standard | adaptive
     }
 )
 ```
 
-Prefer using `total_max_attempts` over the legacy `max_attempts`.  The
+Prefer using `total_max_attempts` over the legacy `max_attempts`. The
 `max_attempts` value does not include the first attempt (it's actually the
 number of retry attempts).
 
-| Mode | Default attempts | Behavior |
-|---|---|---|
-| `legacy` | 5 | Retries on a limited set of errors |
-| `standard` | 3 | Broader retryable errors, consistent exponential backoff |
-| `adaptive` | 3 | Standard + client-side rate limiting (token bucket) |
+| Mode       | Default attempts | Behavior                                                 |
+| ---------- | ---------------- | -------------------------------------------------------- |
+| `legacy`   | 5                | Retries on a limited set of errors                       |
+| `standard` | 3                | Broader retryable errors, consistent exponential backoff |
+| `adaptive` | 3                | Standard + client-side rate limiting (token bucket)      |
 
 Can also set via `AWS_MAX_ATTEMPTS` and `AWS_RETRY_MODE` env vars or `~/.aws/config`.
 
@@ -41,8 +41,8 @@ Can also set via `AWS_MAX_ATTEMPTS` and `AWS_RETRY_MODE` env vars or `~/.aws/con
 
 ```python
 config = Config(
-    connect_timeout=5,    # seconds to establish connection (default 60)
-    read_timeout=10,      # seconds to wait for response data (default 60)
+    connect_timeout=5,  # seconds to establish connection (default 60)
+    read_timeout=10,  # seconds to wait for response data (default 60)
 )
 ```
 
@@ -94,7 +94,7 @@ config = Config(
 ```python
 config = Config(
     s3={
-        "addressing_style": "path",       # path | virtual | auto (default)
+        "addressing_style": "path",  # path | virtual | auto (default)
         "payload_signing_enabled": False,  # skip payload signing for large uploads
         "us_east_1_regional_endpoint": "regional",
     },
@@ -146,6 +146,6 @@ session = Session()
 session.set_default_client_config(config)
 # Now all clients created will use this session-specific default
 # config if an explicit config is not provided.
-s3 = session.create_client('s3')
-dynamodb = session.create_client('dynamodb')
+s3 = session.create_client("s3")
+dynamodb = session.create_client("dynamodb")
 ```

@@ -15,35 +15,35 @@ Macie analyzes:
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `macie2:GetMacieSession` | Check Macie enablement status |
-| `macie2:GetAutomatedDiscoveryConfiguration` | Check automated discovery settings |
-| `macie2:ListClassificationJobs` | List classification jobs |
-| `macie2:DescribeClassificationJob` | Get job details |
-| `macie2:GetFindingsPublicationConfiguration` | Get finding publication settings |
-| `macie2:GetClassificationExportConfiguration` | Get classification export destination (S3 bucket) |
-| `macie2:ListAllowLists` | List allow lists |
-| `macie2:GetRevealConfiguration` | Get reveal configuration status |
-| `macie2:GetUsageTotals` | Get usage and cost estimates |
-| `macie2:ListOrganizationAdminAccounts` | Identify delegated admin |
-| `macie2:DescribeOrganizationConfiguration` | Get org auto-enable settings |
-| `macie2:ListMembers` | List member accounts |
-| `macie2:GetFindingStatistics` | Get aggregated finding statistics |
-| `macie2:ListFindings` | List finding IDs |
-| `macie2:GetFindings` | Get finding details (batch, max 50) |
-| `macie2:ListResourceProfileDetections` | List resource profile detections |
-| `macie2:GetSensitiveDataOccurrencesAvailability` | Check if sensitive data samples available |
+| API                                              | Purpose                                           |
+| ------------------------------------------------ | ------------------------------------------------- |
+| `macie2:GetMacieSession`                         | Check Macie enablement status                     |
+| `macie2:GetAutomatedDiscoveryConfiguration`      | Check automated discovery settings                |
+| `macie2:ListClassificationJobs`                  | List classification jobs                          |
+| `macie2:DescribeClassificationJob`               | Get job details                                   |
+| `macie2:GetFindingsPublicationConfiguration`     | Get finding publication settings                  |
+| `macie2:GetClassificationExportConfiguration`    | Get classification export destination (S3 bucket) |
+| `macie2:ListAllowLists`                          | List allow lists                                  |
+| `macie2:GetRevealConfiguration`                  | Get reveal configuration status                   |
+| `macie2:GetUsageTotals`                          | Get usage and cost estimates                      |
+| `macie2:ListOrganizationAdminAccounts`           | Identify delegated admin                          |
+| `macie2:DescribeOrganizationConfiguration`       | Get org auto-enable settings                      |
+| `macie2:ListMembers`                             | List member accounts                              |
+| `macie2:GetFindingStatistics`                    | Get aggregated finding statistics                 |
+| `macie2:ListFindings`                            | List finding IDs                                  |
+| `macie2:GetFindings`                             | Get finding details (batch, max 50)               |
+| `macie2:ListResourceProfileDetections`           | List resource profile detections                  |
+| `macie2:GetSensitiveDataOccurrencesAvailability` | Check if sensitive data samples available         |
 
 ## Severity Scoring
 
 Macie assigns severity (1-3 scale) based on **sensitive data type** and context, not occurrence count alone:
 
-| Severity | Score | Criteria |
-|----------|-------|----------|
-| High | 3 | Credentials (API keys, private keys, passwords), large volumes of financial/PII data, or multiple categories in one object |
-| Medium | 2 | Financial data (credit cards, bank accounts), moderate PII exposure |
-| Low | 1 | Small amounts of non-credential PII (names, addresses), single-category findings |
+| Severity | Score | Criteria                                                                                                                   |
+| -------- | ----- | -------------------------------------------------------------------------------------------------------------------------- |
+| High     | 3     | Credentials (API keys, private keys, passwords), large volumes of financial/PII data, or multiple categories in one object |
+| Medium   | 2     | Financial data (credit cards, bank accounts), moderate PII exposure                                                        |
+| Low      | 1     | Small amounts of non-credential PII (names, addresses), single-category findings                                           |
 
 **Key rules:**
 

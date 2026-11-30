@@ -15,20 +15,20 @@ Inspector automatically discovers and scans:
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `inspector2:BatchGetAccountStatus` | Get scan type enablement per account |
-| `inspector2:ListCoverageStatistics` | Get coverage summary by resource type |
-| `inspector2:ListCoverage` | List resource coverage details |
-| `inspector2:ListFilters` | List suppression rules |
-| `inspector2:ListCisScanConfigurations` | List CIS benchmark scan configs |
-| `inspector2:GetEc2DeepInspectionConfiguration` | Get EC2 deep inspection settings |
-| `inspector2:ListDelegatedAdminAccounts` | Identify delegated admin |
-| `inspector2:GetConfiguration` | Get org auto-enable settings |
-| `inspector2:ListMembers` | List member accounts |
-| `inspector2:ListFindings` | List finding IDs with filters |
-| `inspector2:BatchGetFindingDetails` | Get finding details for one or more findings by ARN |
-| `inspector2:ListFindingAggregations` | Get aggregated finding counts |
+| API                                            | Purpose                                             |
+| ---------------------------------------------- | --------------------------------------------------- |
+| `inspector2:BatchGetAccountStatus`             | Get scan type enablement per account                |
+| `inspector2:ListCoverageStatistics`            | Get coverage summary by resource type               |
+| `inspector2:ListCoverage`                      | List resource coverage details                      |
+| `inspector2:ListFilters`                       | List suppression rules                              |
+| `inspector2:ListCisScanConfigurations`         | List CIS benchmark scan configs                     |
+| `inspector2:GetEc2DeepInspectionConfiguration` | Get EC2 deep inspection settings                    |
+| `inspector2:ListDelegatedAdminAccounts`        | Identify delegated admin                            |
+| `inspector2:GetConfiguration`                  | Get org auto-enable settings                        |
+| `inspector2:ListMembers`                       | List member accounts                                |
+| `inspector2:ListFindings`                      | List finding IDs with filters                       |
+| `inspector2:BatchGetFindingDetails`            | Get finding details for one or more findings by ARN |
+| `inspector2:ListFindingAggregations`           | Get aggregated finding counts                       |
 
 ## Severity Scoring
 
@@ -36,20 +36,20 @@ Inspector uses CVSS (Common Vulnerability Scoring System) for package vulnerabil
 
 ### Package Vulnerabilities (CVSS-based)
 
-| Level | CVSS Score | Description |
-|-------|-----------|-------------|
-| Informational | 0.0 | No exploitable vulnerability |
-| Low | 0.1 – 3.9 | Low-impact vulnerability |
-| Medium | 4.0 – 6.9 | Moderate-impact vulnerability |
-| High | 7.0 – 8.9 | High-impact vulnerability |
-| Critical | 9.0 – 10.0 | Critical-impact vulnerability |
+| Level         | CVSS Score | Description                   |
+| ------------- | ---------- | ----------------------------- |
+| Informational | 0.0        | No exploitable vulnerability  |
+| Low           | 0.1 – 3.9  | Low-impact vulnerability      |
+| Medium        | 4.0 – 6.9  | Moderate-impact vulnerability |
+| High          | 7.0 – 8.9  | High-impact vulnerability     |
+| Critical      | 9.0 – 10.0 | Critical-impact vulnerability |
 
 ### Other Finding Types
 
-| Finding Type | Severity Basis |
-|-------------|---------------|
-| Code Vulnerability | CWE severity + exploitability context |
-| Network Reachability | Exposed port risk + service type |
+| Finding Type         | Severity Basis                        |
+| -------------------- | ------------------------------------- |
+| Code Vulnerability   | CWE severity + exploitability context |
+| Network Reachability | Exposed port risk + service type      |
 
 **Key notes:**
 

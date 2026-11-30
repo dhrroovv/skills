@@ -104,17 +104,17 @@ source_profile = role-a
 
 ## Environment Variables
 
-| Variable | Purpose |
-|---|---|
-| `AWS_ACCESS_KEY_ID` | Access key |
-| `AWS_SECRET_ACCESS_KEY` | Secret key |
-| `AWS_SESSION_TOKEN` | Session token (temporary creds) |
-| `AWS_DEFAULT_REGION` | Default region |
-| `AWS_PROFILE` | Named profile |
-| `AWS_ROLE_ARN` | Role ARN for web identity |
-| `AWS_WEB_IDENTITY_TOKEN_FILE` | Path to OIDC token file (EKS) |
-| `AWS_CONFIG_FILE` | Override config file path |
-| `AWS_SHARED_CREDENTIALS_FILE` | Override credentials file path |
+| Variable                      | Purpose                         |
+| ----------------------------- | ------------------------------- |
+| `AWS_ACCESS_KEY_ID`           | Access key                      |
+| `AWS_SECRET_ACCESS_KEY`       | Secret key                      |
+| `AWS_SESSION_TOKEN`           | Session token (temporary creds) |
+| `AWS_DEFAULT_REGION`          | Default region                  |
+| `AWS_PROFILE`                 | Named profile                   |
+| `AWS_ROLE_ARN`                | Role ARN for web identity       |
+| `AWS_WEB_IDENTITY_TOKEN_FILE` | Path to OIDC token file (EKS)   |
+| `AWS_CONFIG_FILE`             | Override config file path       |
+| `AWS_SHARED_CREDENTIALS_FILE` | Override credentials file path  |
 
 ## STS Get Caller Identity
 

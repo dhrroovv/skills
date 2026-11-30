@@ -49,7 +49,9 @@ Do not skip role creation by referencing "pre-existing roles" unless the user ex
            "Action": "sts:AssumeRole",
            "Condition": {
              "StringEquals": { "aws:SourceAccount": "123456789012" },
-             "ArnLike": { "aws:SourceArn": "arn:aws:glue:us-east-1:123456789012:crawler/my-crawler" }
+             "ArnLike": {
+               "aws:SourceArn": "arn:aws:glue:us-east-1:123456789012:crawler/my-crawler"
+             }
            }
          }
        ]

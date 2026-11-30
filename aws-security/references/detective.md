@@ -19,29 +19,29 @@ graph LR
 
 ## Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `detective:ListGraphs` | Discover behavior graphs |
-| `detective:ListDatasourcePackages` | Check enabled data source packages |
-| `detective:ListMembers` | List graph members |
-| `detective:ListInvitations` | Check pending invitations |
-| `detective:ListOrganizationAdminAccounts` | Identify delegated admin |
-| `detective:DescribeOrganizationConfiguration` | Get org auto-enable settings |
-| `detective:ListInvestigations` | List investigations with filters |
-| `detective:GetInvestigation` | Get investigation details |
-| `detective:ListIndicators` | List indicators for an investigation |
+| API                                           | Purpose                              |
+| --------------------------------------------- | ------------------------------------ |
+| `detective:ListGraphs`                        | Discover behavior graphs             |
+| `detective:ListDatasourcePackages`            | Check enabled data source packages   |
+| `detective:ListMembers`                       | List graph members                   |
+| `detective:ListInvitations`                   | Check pending invitations            |
+| `detective:ListOrganizationAdminAccounts`     | Identify delegated admin             |
+| `detective:DescribeOrganizationConfiguration` | Get org auto-enable settings         |
+| `detective:ListInvestigations`                | List investigations with filters     |
+| `detective:GetInvestigation`                  | Get investigation details            |
+| `detective:ListIndicators`                    | List indicators for an investigation |
 
 ## Severity Scoring
 
 Detective investigations use a severity score:
 
-| Level | Description |
-|-------|-------------|
+| Level         | Description                               |
+| ------------- | ----------------------------------------- |
 | INFORMATIONAL | Investigation found no notable indicators |
-| LOW | Minor anomalies detected |
-| MEDIUM | Notable behavioral deviations |
-| HIGH | Significant threat indicators |
-| CRITICAL | Strong evidence of compromise |
+| LOW           | Minor anomalies detected                  |
+| MEDIUM        | Notable behavioral deviations             |
+| HIGH          | Significant threat indicators             |
+| CRITICAL      | Strong evidence of compromise             |
 
 **Key notes:**
 

@@ -17,9 +17,9 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Classify the Request
 
-| Signal | Workflow |
-|--------|----------|
-| Standards enabled, control status, disabled controls | A: Review Standards & Controls |
+| Signal                                                    | Workflow                        |
+| --------------------------------------------------------- | ------------------------------- |
+| Standards enabled, control status, disabled controls      | A: Review Standards & Controls  |
 | Automation rules, org-wide policies, standard enforcement | B: Review Automation & Policies |
 
 ## Workflow A: Review Standards & Controls
@@ -125,12 +125,12 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---------|-------|
+| Symptom                                | Check                                                           |
+| -------------------------------------- | --------------------------------------------------------------- |
 | Standard shows enabled but no controls | describe-standards-controls — may be pending initial evaluation |
-| Control status NOT_AVAILABLE | Resource type not present in account |
-| Automation rule not triggering | Check rule criteria and RuleStatus=ENABLED |
-| Configuration policy not applying | Verify association target and policy status |
+| Control status NOT_AVAILABLE           | Resource type not present in account                            |
+| Automation rule not triggering         | Check rule criteria and RuleStatus=ENABLED                      |
+| Configuration policy not applying      | Verify association target and policy status                     |
 
 ## Output Sensitivity
 

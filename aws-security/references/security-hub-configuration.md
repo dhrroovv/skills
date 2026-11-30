@@ -16,9 +16,9 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Classify the Request
 
-| Signal | Workflow |
-|--------|----------|
-| Single account setup, integrations, connectors, automation rules | A: Review Single Account |
+| Signal                                                                | Workflow                        |
+| --------------------------------------------------------------------- | ------------------------------- |
+| Single account setup, integrations, connectors, automation rules      | A: Review Single Account        |
 | Organization-wide coverage, member enrollment, configuration policies | B: Review Organization Coverage |
 
 ## Workflow A: Review Single Account
@@ -79,14 +79,14 @@ This skill works from both standalone accounts and delegated administrator accou
 
 9. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Hub enabled | Enabled / Not Enabled |
-   | Cross-region aggregator | Configured / Not Configured |
-   | Third-party integrations | List enabled |
-   | Connectors | Configured / Not Configured |
-   | Automation rules | Configured / Not Configured |
-   | Organization policies | Configured / Not Configured |
+   | Check                    | Status                      |
+   | ------------------------ | --------------------------- |
+   | Hub enabled              | Enabled / Not Enabled       |
+   | Cross-region aggregator  | Configured / Not Configured |
+   | Third-party integrations | List enabled                |
+   | Connectors               | Configured / Not Configured |
+   | Automation rules         | Configured / Not Configured |
+   | Organization policies    | Configured / Not Configured |
 
    **Security check:** See SKILL.md Security considerations for CloudTrail audit logging, CloudWatch anomaly alarms, KMS/TLS encryption, SNS recipient validation, and current AWS security best-practice references.
 
@@ -146,13 +146,13 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---------|-------|
-| No findings flowing | Verify source service is enabled (GuardDuty, Inspector). For third-party, check describe-products-v2 |
-| Missing cross-region findings | Confirm aggregator covers all regions |
-| Member not receiving policies | Check policy targets via `list-targets-for-policy --policy-id <id>` |
-| Hub returns AccessDenied | Confirm delegated admin designation |
-| Connectors not syncing | Check connector status via list-connectors-v2 |
+| Symptom                       | Check                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| No findings flowing           | Verify source service is enabled (GuardDuty, Inspector). For third-party, check describe-products-v2 |
+| Missing cross-region findings | Confirm aggregator covers all regions                                                                |
+| Member not receiving policies | Check policy targets via `list-targets-for-policy --policy-id <id>`                                  |
+| Hub returns AccessDenied      | Confirm delegated admin designation                                                                  |
+| Connectors not syncing        | Check connector status via list-connectors-v2                                                        |
 
 ## Output Sensitivity
 

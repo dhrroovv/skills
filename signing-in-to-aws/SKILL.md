@@ -19,6 +19,7 @@ version: 2
 Help developers get AWS credentials for local development using `aws login`, or `aws signup` when they say they have no AWS account. Both open a browser flow that ends with short-term, auto-rotating credentials that refresh every 15 minutes and remain valid for up to 12 hours. A developer with no AWS account creates one in the same browser flow; the sign-in page routes new and existing customers to the right place, so you never need to ask whether they already have an account.
 
 **Important:**
+
 - You MUST run `aws login`, `aws signup`, and `aws --version` in the user's local shell, not via MCP/API tools.
 - You MUST ask the user for confirmation before running `aws login` or `aws signup`. Do not tell the user to run the command themselves. Ask if YOU should run it (e.g., "Ready for me to run `aws login`?" or "Shall I proceed with `aws login --profile staging`?"). Wait for their response before proceeding.
 - The command waits for the whole browser flow, including account creation, which can take several minutes. Leave it running unless the user asks you to stop it or to run it again, for example with a different Region.
@@ -50,7 +51,7 @@ Run these read-only checks via the local shell to inform your plan. They need no
    - **Succeeds**: Show the user their Account and Arn. Ask whether to keep these or set up different credentials. If they want to switch, recommend `aws login --profile <name>` so the existing default isn't overwritten. If they said they have no AWS account of their own, run step 3 and use `aws signup --profile <name>` instead.
    - **Fails** (missing, expired, invalid, or rejected credentials): proceed with `aws login` on the default profile, unless the user said they have no AWS account (then step 3).
 3. `aws signup help` — only when the user said they have no AWS account. If the CLI reports an invalid choice, use `aws login`; any other result, including an error about rendering help, means `signup` exists, so use `aws signup` below.
-4. *(Only if Step 2 succeeded and the user wants different credentials)* `aws configure list` — if `access_key` starts with `AKIA`, explain that long-term access keys are less secure (never expire, persist on disk as secrets, grant indefinite access if leaked) and that `aws login` provides short-term credentials that auto-rotate every 15 minutes, expire automatically, and require no manual rotation.
+4. _(Only if Step 2 succeeded and the user wants different credentials)_ `aws configure list` — if `access_key` starts with `AKIA`, explain that long-term access keys are less secure (never expire, persist on disk as secrets, grant indefinite access if leaked) and that `aws login` provides short-term credentials that auto-rotate every 15 minutes, expire automatically, and require no manual rotation.
 
 ### Confirm and run the command
 

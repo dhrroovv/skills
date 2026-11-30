@@ -8,10 +8,10 @@ Works from both standalone and delegated administrator accounts.
 
 ## Classify the Request
 
-| Request Pattern | Workflow |
-|---|---|
-| "Is Security Lake configured correctly?" | A: Review Single Account |
-| "Check org-wide Security Lake coverage" | B: Review Organization Coverage |
+| Request Pattern                          | Workflow                        |
+| ---------------------------------------- | ------------------------------- |
+| "Is Security Lake configured correctly?" | A: Review Single Account        |
+| "Check org-wide Security Lake coverage"  | B: Review Organization Coverage |
 
 ## Workflow A: Review Single Account
 
@@ -57,16 +57,16 @@ Works from both standalone and delegated administrator accounts.
 
 5. Present results:
 
-   | Check | Status | Detail |
-   |---|---|---|
-   | Data lake enabled (region) | Configured | createStatus=COMPLETED |
-   | CloudTrail Management | Configured / Not Configured | ... |
-   | VPC Flow Logs | Configured / Not Configured | ... |
-   | Route53 | Configured / Not Configured | ... |
-   | S3 Data Events | Configured / Not Configured | ... |
-   | Lambda Execution | Configured / Not Configured | ... |
-   | EKS Audit | Configured / Not Configured | ... |
-   | Subscribers | Configured | N subscribers active |
+   | Check                      | Status                      | Detail                 |
+   | -------------------------- | --------------------------- | ---------------------- |
+   | Data lake enabled (region) | Configured                  | createStatus=COMPLETED |
+   | CloudTrail Management      | Configured / Not Configured | ...                    |
+   | VPC Flow Logs              | Configured / Not Configured | ...                    |
+   | Route53                    | Configured / Not Configured | ...                    |
+   | S3 Data Events             | Configured / Not Configured | ...                    |
+   | Lambda Execution           | Configured / Not Configured | ...                    |
+   | EKS Audit                  | Configured / Not Configured | ...                    |
+   | Subscribers                | Configured                  | N subscribers active   |
 
 6. MUST check all standard AWS sources listed above.
 
@@ -92,16 +92,16 @@ Works from both standalone and delegated administrator accounts.
 
 3. Present organization summary:
 
-   | Check | Status | Detail |
-   |---|---|---|
-   | Org auto-enable (each source) | Configured / Not Configured | ... |
-   | Exceptions | Count | ... |
+   | Check                         | Status                      | Detail |
+   | ----------------------------- | --------------------------- | ------ |
+   | Org auto-enable (each source) | Configured / Not Configured | ...    |
+   | Exceptions                    | Count                       | ...    |
 
 4. For each exception:
 
-   | Account | Region | Source | Exception Reason |
-   |---|---|---|---|
-   | 111122223333 | us-east-1 | VPC_FLOW | INTERNAL_ERROR |
+   | Account      | Region    | Source   | Exception Reason |
+   | ------------ | --------- | -------- | ---------------- |
+   | 111122223333 | us-east-1 | VPC_FLOW | INTERNAL_ERROR   |
 
 5. MUST report all exceptions.
 
@@ -119,13 +119,13 @@ Works from both standalone and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Issue | Resolution |
-|---|---|
-| list-data-lakes returns empty | Security Lake not enabled in this account/region |
-| AccessDeniedException | Caller is not the Security Lake delegated admin or not enabled. Note: may have empty error body |
-| UnauthorizedException | Same as above |
-| get-data-lake-organization-configuration fails | Organization features may not be enabled |
-| Sources show FAILED status | Note in report — may indicate IAM or SLR issues |
+| Issue                                          | Resolution                                                                                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| list-data-lakes returns empty                  | Security Lake not enabled in this account/region                                                |
+| AccessDeniedException                          | Caller is not the Security Lake delegated admin or not enabled. Note: may have empty error body |
+| UnauthorizedException                          | Same as above                                                                                   |
+| get-data-lake-organization-configuration fails | Organization features may not be enabled                                                        |
+| Sources show FAILED status                     | Note in report — may indicate IAM or SLR issues                                                 |
 
 ## Output Sensitivity
 

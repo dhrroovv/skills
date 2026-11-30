@@ -10,10 +10,10 @@ Works from both standalone and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| "Show me Detective investigations" | A: Active Investigations Summary |
-| "Details on a specific investigation" | B: Investigation Detail |
+| User intent                           | Workflow                         |
+| ------------------------------------- | -------------------------------- |
+| "Show me Detective investigations"    | A: Active Investigations Summary |
+| "Details on a specific investigation" | B: Investigation Detail          |
 
 ## Workflow A: Active Investigations Summary
 
@@ -35,9 +35,9 @@ Works from both standalone and delegated administrator accounts.
 
 4. Present results:
 
-   | Status | Severity | Count | Most Recent |
-   |---|---|---|---|
-   | RUNNING | HIGH | 3 | inv-abc123 (2024-01-15) |
+   | Status  | Severity | Count | Most Recent             |
+   | ------- | -------- | ----- | ----------------------- |
+   | RUNNING | HIGH     | 3     | inv-abc123 (2024-01-15) |
 
 5. MUST include total counts per status category.
 
@@ -65,11 +65,11 @@ Works from both standalone and delegated administrator accounts.
 
 4. Present summary:
 
-   | Indicator Type | Count |
-   |---|---|
-   | TTP_OBSERVED | 5 |
-   | FLAGGED_IP_ADDRESS | 2 |
-   | RELATED_FINDING_GROUP | 1 |
+   | Indicator Type        | Count |
+   | --------------------- | ----- |
+   | TTP_OBSERVED          | 5     |
+   | FLAGGED_IP_ADDRESS    | 2     |
+   | RELATED_FINDING_GROUP | 1     |
 
 5. MUST include `EntityType` and `EntityArn` from investigation detail.
 
@@ -85,12 +85,12 @@ Works from both standalone and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Issue | Resolution |
-|---|---|
-| GraphArn not known | Use `list-graphs` to discover available graphs |
-| Empty investigation list | Confirm Detective is enabled and has processed data |
-| AccessDeniedException | Verify caller is Detective administrator |
-| FAILED investigations | Note in summary — may indicate entity resolution issues |
+| Issue                    | Resolution                                              |
+| ------------------------ | ------------------------------------------------------- |
+| GraphArn not known       | Use `list-graphs` to discover available graphs          |
+| Empty investigation list | Confirm Detective is enabled and has processed data     |
+| AccessDeniedException    | Verify caller is Detective administrator                |
+| FAILED investigations    | Note in summary — may indicate entity resolution issues |
 
 ## Output Sensitivity
 

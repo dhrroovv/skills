@@ -17,35 +17,35 @@ waiter = ec2.get_waiter("instance_running")
 waiter.wait(
     InstanceIds=["i-1234567890abcdef0"],
     WaiterConfig={
-        "Delay": 15,        # seconds between polls (default varies by waiter)
-        "MaxAttempts": 40,   # max poll attempts (default varies by waiter)
+        "Delay": 15,  # seconds between polls (default varies by waiter)
+        "MaxAttempts": 40,  # max poll attempts (default varies by waiter)
     },
 )
 ```
 
 ## WaiterConfig
 
-| Parameter | Description |
-|---|---|
-| `Delay` | Seconds between polling attempts |
+| Parameter     | Description                                                     |
+| ------------- | --------------------------------------------------------------- |
+| `Delay`       | Seconds between polling attempts                                |
 | `MaxAttempts` | Maximum number of polling attempts before raising `WaiterError` |
 
 Both are optional and override the waiter's built-in defaults.
 
 ## Common Waiters
 
-| Service | Waiter | Polls until |
-|---|---|---|
-| S3 | `bucket_exists` | HeadBucket succeeds |
-| S3 | `bucket_not_exists` | HeadBucket returns 404 |
-| S3 | `object_exists` | HeadObject succeeds |
-| S3 | `object_not_exists` | HeadObject returns 404 |
-| EC2 | `instance_running` | Instance state is "running" |
-| EC2 | `instance_stopped` | Instance state is "stopped" |
-| EC2 | `instance_terminated` | Instance state is "terminated" |
-| RDS | `db_instance_available` | DB instance is "available" |
+| Service        | Waiter                  | Polls until                     |
+| -------------- | ----------------------- | ------------------------------- |
+| S3             | `bucket_exists`         | HeadBucket succeeds             |
+| S3             | `bucket_not_exists`     | HeadBucket returns 404          |
+| S3             | `object_exists`         | HeadObject succeeds             |
+| S3             | `object_not_exists`     | HeadObject returns 404          |
+| EC2            | `instance_running`      | Instance state is "running"     |
+| EC2            | `instance_stopped`      | Instance state is "stopped"     |
+| EC2            | `instance_terminated`   | Instance state is "terminated"  |
+| RDS            | `db_instance_available` | DB instance is "available"      |
 | CloudFormation | `stack_create_complete` | Stack status is CREATE_COMPLETE |
-| CloudFormation | `stack_delete_complete` | Stack no longer exists |
+| CloudFormation | `stack_delete_complete` | Stack no longer exists          |
 
 List available waiters for a client:
 
@@ -112,10 +112,10 @@ waiter.wait(FunctionName="my-function")
 
 ### Acceptor matchers
 
-| Matcher | Description |
-|---|---|
-| `path` | JMESPath expression against the response |
-| `pathAll` | All items in a JMESPath list must match |
-| `pathAny` | Any item in a JMESPath list must match |
-| `status` | HTTP status code |
-| `error` | Error code string |
+| Matcher   | Description                              |
+| --------- | ---------------------------------------- |
+| `path`    | JMESPath expression against the response |
+| `pathAll` | All items in a JMESPath list must match  |
+| `pathAny` | Any item in a JMESPath list must match   |
+| `status`  | HTTP status code                         |
+| `error`   | Error code string                        |

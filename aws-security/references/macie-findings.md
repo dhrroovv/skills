@@ -8,12 +8,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| "How many findings do I have?" | A: Account Findings Summary |
-| "What types of sensitive data were found?" | A then B |
-| "Show findings by bucket/severity" | A: Account Findings Summary |
-| "Summarize data classification results" | A then B |
+| User intent                                | Workflow                    |
+| ------------------------------------------ | --------------------------- |
+| "How many findings do I have?"             | A: Account Findings Summary |
+| "What types of sensitive data were found?" | A then B                    |
+| "Show findings by bucket/severity"         | A: Account Findings Summary |
+| "Summarize data classification results"    | A then B                    |
 
 ## Workflow A: Account Findings Summary
 
@@ -56,18 +56,18 @@ Works from both standalone accounts and delegated administrator accounts.
 7. Present summary:
 
    | Severity | Count |
-   |---|---|
-   | High | X |
-   | Medium | Y |
-   | Low | Z |
+   | -------- | ----- |
+   | High     | X     |
+   | Medium   | Y     |
+   | Low      | Z     |
 
-   | Finding Type | Count |
-   |---|---|
-   | SensitiveData:S3Object/... | X |
+   | Finding Type               | Count |
+   | -------------------------- | ----- |
+   | SensitiveData:S3Object/... | X     |
 
    | Top Affected Buckets | Finding Count |
-   |---|---|
-   | bucket-name | X |
+   | -------------------- | ------------- |
+   | bucket-name          | X             |
 
 ## Workflow B: Sensitive Data Overview
 
@@ -96,11 +96,11 @@ If Workflow A returns zero findings, skip and report no sensitive data detection
 
 5. Present overview:
 
-   | Category | Buckets Affected | Detection Count |
-   |---|---|---|
-   | Financial | X | Y |
-   | PII | X | Y |
-   | Credentials | X | Y |
+   | Category    | Buckets Affected | Detection Count |
+   | ----------- | ---------------- | --------------- |
+   | Financial   | X                | Y               |
+   | PII         | X                | Y               |
+   | Credentials | X                | Y               |
 
 ## Constraints
 
@@ -113,11 +113,11 @@ If Workflow A returns zero findings, skip and report no sensitive data detection
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| AccessDeniedException | Macie not enabled or insufficient permissions |
+| Symptom                              | Resolution                                             |
+| ------------------------------------ | ------------------------------------------------------ |
+| AccessDeniedException                | Macie not enabled or insufficient permissions          |
 | ValidationException on list-findings | Use attributeName "severity.score" with orderBy "DESC" |
-| Empty get-finding-statistics | No findings — report zero findings as clean posture |
+| Empty get-finding-statistics         | No findings — report zero findings as clean posture    |
 
 ## Output Sensitivity
 

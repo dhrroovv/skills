@@ -12,11 +12,11 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Classify the Request
 
-| Signal | Workflow |
-|--------|----------|
-| Compliance summary per standard, pass/fail rates | A: Standards Compliance Summary |
-| Worst controls, most-failed checks | B: Failed Controls Summary |
-| Third-party/integrated service findings (GuardDuty, Inspector, Macie in ASFF) | C: Third-Party ASFF Findings |
+| Signal                                                                        | Workflow                        |
+| ----------------------------------------------------------------------------- | ------------------------------- |
+| Compliance summary per standard, pass/fail rates                              | A: Standards Compliance Summary |
+| Worst controls, most-failed checks                                            | B: Failed Controls Summary      |
+| Third-party/integrated service findings (GuardDuty, Inspector, Macie in ASFF) | C: Third-Party ASFF Findings    |
 
 ## Workflow A: Standards Compliance Summary
 
@@ -105,12 +105,12 @@ For customers using Security Hub CSPM as their primary hub:
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---------|-------|
-| No compliance findings | Confirm standards are enabled |
-| All controls NOT_AVAILABLE | Resource types may not exist in account |
-| Only from one account | Confirm delegated admin and cross-region aggregation |
-| Stale compliance status | Controls evaluate periodically — check UpdatedAt |
+| Symptom                    | Check                                                |
+| -------------------------- | ---------------------------------------------------- |
+| No compliance findings     | Confirm standards are enabled                        |
+| All controls NOT_AVAILABLE | Resource types may not exist in account              |
+| Only from one account      | Confirm delegated admin and cross-region aggregation |
+| Stale compliance status    | Controls evaluate periodically — check UpdatedAt     |
 
 ## Output Sensitivity
 

@@ -28,38 +28,38 @@ Security Hub V2 APIs share the `aws securityhub` CLI namespace with CSPM but are
 
 ## Common Read-Only APIs
 
-| API | Purpose |
-|-----|---------|
-| `securityhub:DescribeSecurityHubV2` | Check hub status and configuration |
-| `securityhub:DescribeProductsV2` | List third-party product integrations |
-| `securityhub:ListAggregatorsV2` | Check cross-region aggregation |
-| `securityhub:GetAggregatorV2` | Get aggregator details |
-| `securityhub:ListConnectorsV2` | List ITSM and external connectors |
-| `securityhub:ListAutomationRulesV2` | List V2 automation rules |
-| `securityhub:GetFindingStatisticsV2` | Get aggregated finding statistics |
-| `securityhub:GetFindingsV2` | Get OCSF findings |
-| `securityhub:GetFindingsTrendsV2` | Get finding trends over time |
-| `securityhub:GetResourcesV2` | Get resource-centric view |
-| `securityhub:GetResourcesStatisticsV2` | Get resource statistics |
-| `securityhub:GetResourcesTrendsV2` | Get resource trends over time |
-| `organizations:ListPolicies` | List organization-level policies (org management) |
-| `organizations:DescribePolicy` | Get organization policy details (org management) |
-| `organizations:ListTargetsForPolicy` | List targets for a policy (org management) |
+| API                                    | Purpose                                           |
+| -------------------------------------- | ------------------------------------------------- |
+| `securityhub:DescribeSecurityHubV2`    | Check hub status and configuration                |
+| `securityhub:DescribeProductsV2`       | List third-party product integrations             |
+| `securityhub:ListAggregatorsV2`        | Check cross-region aggregation                    |
+| `securityhub:GetAggregatorV2`          | Get aggregator details                            |
+| `securityhub:ListConnectorsV2`         | List ITSM and external connectors                 |
+| `securityhub:ListAutomationRulesV2`    | List V2 automation rules                          |
+| `securityhub:GetFindingStatisticsV2`   | Get aggregated finding statistics                 |
+| `securityhub:GetFindingsV2`            | Get OCSF findings                                 |
+| `securityhub:GetFindingsTrendsV2`      | Get finding trends over time                      |
+| `securityhub:GetResourcesV2`           | Get resource-centric view                         |
+| `securityhub:GetResourcesStatisticsV2` | Get resource statistics                           |
+| `securityhub:GetResourcesTrendsV2`     | Get resource trends over time                     |
+| `organizations:ListPolicies`           | List organization-level policies (org management) |
+| `organizations:DescribePolicy`         | Get organization policy details (org management)  |
+| `organizations:ListTargetsForPolicy`   | List targets for a policy (org management)        |
 
 ## Severity Scoring
 
 Security Hub V2 uses the OCSF severity model (integer enum):
 
-| Severity ID | Label | Description |
-|-------------|-------|-------------|
-| 0 | Unknown | Severity not determined |
-| 1 | Informational | No immediate threat; for awareness |
-| 2 | Low | Minor issue; limited impact if exploited |
-| 3 | Medium | Moderate impact; should be addressed |
-| 4 | High | Significant impact; prompt action required |
-| 5 | Critical | Severe impact; immediate action required |
-| 6 | Fatal | Defined in OCSF schema; Security Hub does not populate this value |
-| 99 | Other | Unmapped severity from source |
+| Severity ID | Label         | Description                                                       |
+| ----------- | ------------- | ----------------------------------------------------------------- |
+| 0           | Unknown       | Severity not determined                                           |
+| 1           | Informational | No immediate threat; for awareness                                |
+| 2           | Low           | Minor issue; limited impact if exploited                          |
+| 3           | Medium        | Moderate impact; should be addressed                              |
+| 4           | High          | Significant impact; prompt action required                        |
+| 5           | Critical      | Severe impact; immediate action required                          |
+| 6           | Fatal         | Defined in OCSF schema; Security Hub does not populate this value |
+| 99          | Other         | Unmapped severity from source                                     |
 
 Findings from integrated services (GuardDuty, Inspector, Macie) are normalized to this scale upon ingestion into the V2 hub.
 

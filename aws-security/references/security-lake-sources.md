@@ -8,9 +8,9 @@ Works from both standalone and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| "What sources are configured?" | A: Sources & Ingestion Summary |
+| User intent                                  | Workflow                           |
+| -------------------------------------------- | ---------------------------------- |
+| "What sources are configured?"               | A: Sources & Ingestion Summary     |
 | "Show subscribers" / "Any data lake issues?" | B: Subscriber & Exception Overview |
 
 ## Workflow A: Sources & Ingestion Summary
@@ -35,11 +35,11 @@ Works from both standalone and delegated administrator accounts.
 
 4. Present source summary per region:
 
-   | Region | Source | Status | Account Count |
-   |---|---|---|---|
-   | us-east-1 | CLOUD_TRAIL_MGMT | ACTIVE | 12 |
-   | us-east-1 | VPC_FLOW | ACTIVE | 12 |
-   | us-east-1 | ROUTE53 | ACTIVE | 8 |
+   | Region    | Source           | Status | Account Count |
+   | --------- | ---------------- | ------ | ------------- |
+   | us-east-1 | CLOUD_TRAIL_MGMT | ACTIVE | 12            |
+   | us-east-1 | VPC_FLOW         | ACTIVE | 12            |
+   | us-east-1 | ROUTE53          | ACTIVE | 8             |
 
 5. MUST list all regions where Security Lake is enabled.
 
@@ -77,15 +77,15 @@ Works from both standalone and delegated administrator accounts.
 
 4. Present subscriber summary:
 
-   | Subscriber | Access Type | Status | Sources Subscribed |
-   |---|---|---|---|
-   | SIEM-Integration | S3 | ACTIVE | ALL |
-   | Analytics-Team | LAKEFORMATION | ACTIVE | VPC_FLOW, CLOUD_TRAIL_MGMT |
+   | Subscriber       | Access Type   | Status | Sources Subscribed         |
+   | ---------------- | ------------- | ------ | -------------------------- |
+   | SIEM-Integration | S3            | ACTIVE | ALL                        |
+   | Analytics-Team   | LAKEFORMATION | ACTIVE | VPC_FLOW, CLOUD_TRAIL_MGMT |
 
 5. Present exception summary:
 
-   | Account | Region | Source | Exception |
-   |---|---|---|---|
+   | Account      | Region    | Source   | Exception      |
+   | ------------ | --------- | -------- | -------------- |
    | 111122223333 | eu-west-1 | VPC_FLOW | INTERNAL_ERROR |
 
 6. MUST report total subscriber count and access type breakdown.
@@ -104,13 +104,13 @@ Works from both standalone and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| get-data-lake-sources returns empty | Security Lake not enabled or no sources configured |
-| AccessDeniedException | Caller is not Security Lake delegated admin or not enabled |
-| UnauthorizedException | Same as above |
-| Subscriber DEACTIVATED | Note in summary — may have been disabled |
-| High exception count | Summarize by account/region — may indicate rollout issues |
+| Symptom                             | Resolution                                                 |
+| ----------------------------------- | ---------------------------------------------------------- |
+| get-data-lake-sources returns empty | Security Lake not enabled or no sources configured         |
+| AccessDeniedException               | Caller is not Security Lake delegated admin or not enabled |
+| UnauthorizedException               | Same as above                                              |
+| Subscriber DEACTIVATED              | Note in summary — may have been disabled                   |
+| High exception count                | Summarize by account/region — may indicate rollout issues  |
 
 ## Output Sensitivity
 

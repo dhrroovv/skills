@@ -8,11 +8,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| User intent | Workflow |
-|---|---|
-| Summarize my Inspector findings | A: Account Findings Summary |
-| What vulnerabilities does Inspector see | A: Account Findings Summary |
-| Show vulnerability posture across org | B: Organization Findings Overview |
+| User intent                             | Workflow                          |
+| --------------------------------------- | --------------------------------- |
+| Summarize my Inspector findings         | A: Account Findings Summary       |
+| What vulnerabilities does Inspector see | A: Account Findings Summary       |
+| Show vulnerability posture across org   | B: Organization Findings Overview |
 | Which accounts have most critical vulns | B: Organization Findings Overview |
 
 ## Workflow A: Account Findings Summary
@@ -52,23 +52,23 @@ Works from both standalone accounts and delegated administrator accounts.
 6. Present summary:
 
    | Severity | Count |
-   |---|---|
-   | Critical | N |
-   | High | N |
-   | Medium | N |
-   | Low | N |
+   | -------- | ----- |
+   | Critical | N     |
+   | High     | N     |
+   | Medium   | N     |
+   | Low      | N     |
 
-   | Finding Type | Count | Highest Severity |
-   |---|---|---|
-   | PACKAGE_VULNERABILITY | N | CRITICAL |
-   | CODE_VULNERABILITY | N | HIGH |
-   | NETWORK_REACHABILITY | N | MEDIUM |
+   | Finding Type          | Count | Highest Severity |
+   | --------------------- | ----- | ---------------- |
+   | PACKAGE_VULNERABILITY | N     | CRITICAL         |
+   | CODE_VULNERABILITY    | N     | HIGH             |
+   | NETWORK_REACHABILITY  | N     | MEDIUM           |
 
-   | Resource Type | Count | Critical+High |
-   |---|---|---|
-   | AWS_EC2_INSTANCE | N | N |
-   | AWS_ECR_CONTAINER_IMAGE | N | N |
-   | AWS_LAMBDA_FUNCTION | N | N |
+   | Resource Type           | Count | Critical+High |
+   | ----------------------- | ----- | ------------- |
+   | AWS_EC2_INSTANCE        | N     | N             |
+   | AWS_ECR_CONTAINER_IMAGE | N     | N             |
+   | AWS_LAMBDA_FUNCTION     | N     | N             |
 
    SHOULD include top 5 AMIs/repositories/functions by finding count when relevant.
 
@@ -82,9 +82,9 @@ Works from both standalone accounts and delegated administrator accounts.
 
 2. Present per-account summary:
 
-   | Account ID | Critical | High | Medium | Low | Total |
-   |---|---|---|---|---|---|
-   | 111111111111 | N | N | N | N | N |
+   | Account ID   | Critical | High | Medium | Low | Total |
+   | ------------ | -------- | ---- | ------ | --- | ----- |
+   | 111111111111 | N        | N    | N      | N   | N     |
 
    MUST identify the top 5 accounts by critical+high findings count.
 
@@ -104,11 +104,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Symptom | Resolution |
-|---|---|
-| list-finding-aggregations returns empty | No active findings — report zero findings |
-| Only sees own account | Not a delegated admin — note: single-account view only |
-| ACCOUNT aggregation shows one entry | Standalone account — use Workflow A |
+| Symptom                                 | Resolution                                             |
+| --------------------------------------- | ------------------------------------------------------ |
+| list-finding-aggregations returns empty | No active findings — report zero findings              |
+| Only sees own account                   | Not a delegated admin — note: single-account view only |
+| ACCOUNT aggregation shows one entry     | Standalone account — use Workflow A                    |
 
 ## Output Sensitivity
 

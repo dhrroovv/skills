@@ -14,10 +14,10 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Classify the Request
 
-| Signal | Workflow |
-|--------|----------|
-| Single account findings, top risks, resource breakdown | A: Account Findings Summary |
-| Cross-account view, org-wide risk, hotspot accounts | B: Organization Findings Overview |
+| Signal                                                 | Workflow                          |
+| ------------------------------------------------------ | --------------------------------- |
+| Single account findings, top risks, resource breakdown | A: Account Findings Summary       |
+| Cross-account view, org-wide risk, hotspot accounts    | B: Organization Findings Overview |
 
 ## Workflow A: Account Findings Summary
 
@@ -135,12 +135,12 @@ This skill works from both standalone accounts and delegated administrator accou
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---------|-------|
-| No findings returned | Verify hub is enabled via describe-security-hub-v2 |
+| Symptom                      | Check                                                              |
+| ---------------------------- | ------------------------------------------------------------------ |
+| No findings returned         | Verify hub is enabled via describe-security-hub-v2                 |
 | Only single account findings | Confirm delegated admin; check aggregation via list-aggregators-v2 |
-| Pagination incomplete | Use NextToken to retrieve all pages |
-| Filter syntax errors | V2 uses OCSF field paths, not ASFF |
+| Pagination incomplete        | Use NextToken to retrieve all pages                                |
+| Filter syntax errors         | V2 uses OCSF field paths, not ASFF                                 |
 
 ## Output Sensitivity
 

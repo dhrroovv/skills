@@ -10,11 +10,11 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Classify the Request
 
-| Signal | Workflow |
-|--------|----------|
-| Single account, no org context | A: Review Single Account |
+| Signal                            | Workflow                        |
+| --------------------------------- | ------------------------------- |
+| Single account, no org context    | A: Review Single Account        |
 | Org admin, multi-account coverage | B: Review Organization Coverage |
-| "Is Detective set up correctly?" | A then B if org |
+| "Is Detective set up correctly?"  | A then B if org                 |
 
 ## Workflow A: Review Single Account
 
@@ -58,14 +58,14 @@ Works from both standalone accounts and delegated administrator accounts.
 
 5. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Behavior Graph Exists | Configured / Not Configured |
-   | CloudTrail Logs | Enabled / Disabled / Not Configured |
-   | EKS Audit Logs | Enabled / Disabled / Not Configured |
+   | Check                 | Status                              |
+   | --------------------- | ----------------------------------- |
+   | Behavior Graph Exists | Configured / Not Configured         |
+   | CloudTrail Logs       | Enabled / Disabled / Not Configured |
+   | EKS Audit Logs        | Enabled / Disabled / Not Configured |
    | Security Hub Findings | Enabled / Disabled / Not Configured |
-   | Member Count | X members |
-   | Members Enabled | X/Y enabled |
+   | Member Count          | X members                           |
+   | Members Enabled       | X/Y enabled                         |
 
 ## Workflow B: Review Organization Coverage
 
@@ -97,12 +97,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 6. Present results:
 
-   | Check | Status |
-   |---|---|
-   | Delegated Admin Configured | Configured / Not Configured |
-   | Auto-Enable New Accounts | Enabled / Not Enabled |
-   | Member Accounts | Enrolled (details on request) |
-   | Data Sources Enabled | X/Y packages |
+   | Check                      | Status                        |
+   | -------------------------- | ----------------------------- |
+   | Delegated Admin Configured | Configured / Not Configured   |
+   | Auto-Enable New Accounts   | Enabled / Not Enabled         |
+   | Member Accounts            | Enrolled (details on request) |
+   | Data Sources Enabled       | X/Y packages                  |
 
 ## Constraints
 
@@ -115,12 +115,12 @@ Works from both standalone accounts and delegated administrator accounts.
 
 ## Troubleshooting
 
-| Error | Resolution |
-|-------|------------|
-| AccessDeniedException on list-graphs | Detective not enabled — report as NOT_CONFIGURED |
-| ValidationException on list-members | Invalid graph ARN — re-fetch from list-graphs |
-| Empty list-graphs response | Detective not enabled in region |
-| AccessDeniedException on describe-organization-configuration | Not an org admin — switch to Workflow A |
+| Error                                                        | Resolution                                       |
+| ------------------------------------------------------------ | ------------------------------------------------ |
+| AccessDeniedException on list-graphs                         | Detective not enabled — report as NOT_CONFIGURED |
+| ValidationException on list-members                          | Invalid graph ARN — re-fetch from list-graphs    |
+| Empty list-graphs response                                   | Detective not enabled in region                  |
+| AccessDeniedException on describe-organization-configuration | Not an org admin — switch to Workflow A          |
 
 ## Output Sensitivity
 

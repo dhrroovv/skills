@@ -66,7 +66,7 @@ session = boto3.Session(
 client = session.client("s3")
 ```
 
-Do not create clients inside loops - reuse a single client instance.  Clients
+Do not create clients inside loops - reuse a single client instance. Clients
 are thread safe and can be shared across threads once they're instantiated.
 
 ## Making API Calls
@@ -99,6 +99,7 @@ attribute:
 ```python
 lambda_client = boto3.client("lambda")
 
+
 def get_function_config(name: str) -> dict | None:
     """Return function configuration, or None if it doesn't exist."""
     try:
@@ -113,6 +114,7 @@ in business logic functions. It lives in botocore, not boto3:
 
 ```python
 from botocore.exceptions import ClientError
+
 
 def main() -> int:
     try:
@@ -145,6 +147,7 @@ def main() -> int:
     except ClientError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -216,7 +219,7 @@ When creating custom configuration for a client, see `references/configuration.m
 
 ## Logging
 
-Both boto3 and botocore use the standard library `logging` module.  You can
+Both boto3 and botocore use the standard library `logging` module. You can
 configure logging through the standard `logging` APIs, or you can use
 helpers provided by boto3 and botocore for convenience:
 
@@ -232,9 +235,9 @@ from botocore.session import Session
 
 session = Session()
 
-session.set_stream_logger('botocore', logging.DEBUG)
+session.set_stream_logger("botocore", logging.DEBUG)
 # OR: Configure logging to a file.
-session.set_file_logger(logging.DEBUG, '/tmp/botocore.log')
+session.set_file_logger(logging.DEBUG, "/tmp/botocore.log")
 ```
 
 `set_stream_logger(name, level=logging.DEBUG)` adds a
@@ -253,15 +256,15 @@ request/response debug output from the SDK.
 When writing any Python code that uses the following services, you MUST load
 these additional reference files for best practices and custom high level APIs:
 
-* S3 - you MUST load `references/s3.md`.
-* Dynamodb - you MUST load `references/dynamodb.md`.
+- S3 - you MUST load `references/s3.md`.
+- Dynamodb - you MUST load `references/dynamodb.md`.
 
 ## References
 
-* Client configuration (retries, timeouts, endpoints): `references/configuration.md`
-* Credentials and sessions: `references/credentials.md`
-* Error handling patterns: `references/error-handling.md`
-* Pagination: `references/pagination.md`
-* Waiters: `references/waiters.md`
-* S3 transfers and presigned URLs: `references/s3.md`
-* DynamoDB operations: `references/dynamodb.md`
+- Client configuration (retries, timeouts, endpoints): `references/configuration.md`
+- Credentials and sessions: `references/credentials.md`
+- Error handling patterns: `references/error-handling.md`
+- Pagination: `references/pagination.md`
+- Waiters: `references/waiters.md`
+- S3 transfers and presigned URLs: `references/s3.md`
+- DynamoDB operations: `references/dynamodb.md`

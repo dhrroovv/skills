@@ -21,7 +21,6 @@ If you see `{"id": {"S": "1"}, "count": {"N": "42"}}` instead of `{"id": "1", "c
    resource type:
 
 ```python
-
 # Instead of: boto3.client('dynamodb')
 # you can use `boto3.resource('dynamodb').meta.client`.
 # This is still a boto3 DynamoDB client with custom handlers
@@ -33,7 +32,7 @@ item = response.get("Item")  # {"pk": "user#1", "name": "Alice"} -- plain Python
 ```
 
 ALWAYS prefer using native python types instead of low level AttributeValue
-dicts.  These are more idiomatic for Python developers to work with and handle the
+dicts. These are more idiomatic for Python developers to work with and handle the
 conversion and various edge cases automatically for you.
 
 ## Error Handling
@@ -232,18 +231,18 @@ Attr("address.city").eq("Seattle")
 
 The resource interface handles type conversion automatically:
 
-| Python type | DynamoDB type |
-|---|---|
-| `str` | S |
-| `int`, `Decimal` | N |
-| `bytes`, `bytearray` | B |
-| `bool` | BOOL |
-| `None` | NULL |
-| `list` | L |
-| `dict` | M |
-| `set` of `str` | SS |
-| `set` of `int`/`Decimal` | NS |
-| `set` of `bytes` | BS |
+| Python type              | DynamoDB type |
+| ------------------------ | ------------- |
+| `str`                    | S             |
+| `int`, `Decimal`         | N             |
+| `bytes`, `bytearray`     | B             |
+| `bool`                   | BOOL          |
+| `None`                   | NULL          |
+| `list`                   | L             |
+| `dict`                   | M             |
+| `set` of `str`           | SS            |
+| `set` of `int`/`Decimal` | NS            |
+| `set` of `bytes`         | BS            |
 
 Use `Decimal` for numbers when precision matters. DynamoDB stores numbers as strings internally, and `float` values may introduce floating-point precision artifacts:
 
@@ -269,13 +268,13 @@ serializer = TypeSerializer()
 deserializer = TypeDeserializer()
 
 # Serialize a Python value to DynamoDB format
-serializer.serialize("hello")     # {"S": "hello"}
-serializer.serialize(42)          # {"N": "42"}
-serializer.serialize(True)        # {"BOOL": True}
+serializer.serialize("hello")  # {"S": "hello"}
+serializer.serialize(42)  # {"N": "42"}
+serializer.serialize(True)  # {"BOOL": True}
 
 # Deserialize DynamoDB format to Python value
 deserializer.deserialize({"S": "hello"})  # "hello"
-deserializer.deserialize({"N": "42"})     # Decimal("42")
+deserializer.deserialize({"N": "42"})  # Decimal("42")
 ```
 
 ## Pagination (Query / Scan)

@@ -36,8 +36,8 @@ paginator = client.get_paginator("list_objects_v2")
 pages = paginator.paginate(
     Bucket="my-bucket",
     PaginationConfig={
-        "PageSize": 100,        # items per API call
-        "MaxItems": 500,        # total items across all pages
+        "PageSize": 100,  # items per API call
+        "MaxItems": 500,  # total items across all pages
         "StartingToken": None,  # resume from a previous NextToken
     },
 )
@@ -70,15 +70,15 @@ large_objects = page_iterator.search(
 
 ## Common Paginated Operations
 
-| Service | Operation | Result key |
-|---|---|---|
-| S3 | `list_objects_v2` | `Contents` |
-| DynamoDB | `scan` | `Items` |
-| DynamoDB | `query` | `Items` |
-| EC2 | `describe_instances` | `Reservations` |
-| IAM | `list_users` | `Users` |
-| Lambda | `list_functions` | `Functions` |
-| CloudWatch Logs | `describe_log_groups` | `logGroups` |
+| Service         | Operation             | Result key     |
+| --------------- | --------------------- | -------------- |
+| S3              | `list_objects_v2`     | `Contents`     |
+| DynamoDB        | `scan`                | `Items`        |
+| DynamoDB        | `query`               | `Items`        |
+| EC2             | `describe_instances`  | `Reservations` |
+| IAM             | `list_users`          | `Users`        |
+| Lambda          | `list_functions`      | `Functions`    |
+| CloudWatch Logs | `describe_log_groups` | `logGroups`    |
 
 Note: `list_buckets` is not paginated -- it returns all buckets in a single response.
 
